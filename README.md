@@ -1,6 +1,5 @@
 Here is a simple README.md for your GitHub repository. You can copy this directly into your project's root folder.
 :::writing{variant="document" id="62841"}
-# VisionAssist – Intelligent Assistive System
 
 
 
