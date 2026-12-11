@@ -1,99 +1,115 @@
-Here is a simple README.md for your GitHub repository. You can copy this directly into your project's root folder.
-:::writing{variant="document" id="62841"}
 # VisionAssist – Intelligent Assistive System
 
 **Project ID:** HST-12  
-**Domain:** Healthcare & Assistive Technologies
+**Domain:** Healthcare & Assistive Technologies  
+**Platform:** Android (Flutter / Dart)
 
 ## About the Project
 
-VisionAssist is an Android application designed to assist visually impaired individuals using AI and computer vision.
-
-The application uses object detection, OCR, scene understanding and voice interaction to help users understand their surroundings.
+VisionAssist is an Android application designed to assist visually impaired individuals using AI and computer vision. The application combines real-time object detection, OCR, AI-based scene understanding, obstacle identification, and voice interaction to help users understand their surroundings.
 
 ## Key Features
 
-- **Object Detection:** Detects common objects around the user.
-- **OCR:** Reads printed text using the mobile camera.
-- **Scene Understanding:** Describes the user's surroundings using AI.
-- **Obstacle Identification:** Identifies potential obstacles on the left, center and right.
-- **Voice Assistant:** Provides audio feedback and supports voice commands.
+- **Real-Time Object Detection:** Detects common objects around the user using YOLO / TensorFlow Lite.
+- **OCR & Text Reading:** Reads printed text aloud using Google ML Kit and Text-to-Speech.
+- **AI Scene Understanding:** Describes the user's surroundings using AI.
+- **Obstacle Identification & Navigation:** Identifies potential obstacles on the left, center, and right.
+- **Voice Assistant:** Provides audio feedback and supports hands-free voice commands.
 
 ## Technology Stack
 
 - Flutter & Dart
-- YOLO / TensorFlow Lite
-- Google ML Kit
-- Gemini API
-- Flutter TTS
-- Speech-to-Text
-
-## Team Members
-
-| Member | Responsibility |
-|---|---|
-| Member 1 | Flutter UI & Camera |
-| Member 2 | Object Detection & Obstacle Identification |
-| Member 3 | OCR & Scene Understanding |
-| Member 4 | Voice Assistant & Audio Feedback |
+- `camera` & `permission_handler`
+- `tflite_flutter` (YOLO / TensorFlow Lite)
+- `google_mlkit_text_recognition` (Google ML Kit)
+- `http` (Scene Understanding API integration)
+- `flutter_tts` & `speech_to_text`
 
 ## Project Structure
 
 ```text
-vision-assist/
+TRINETRA/
+├── android/
 ├── assets/
-│   └── models/
-├── lib/
-│   ├── screens/
-│   ├── services/
-│   ├── widgets/
 │   ├── models/
-│   ├── utils/
+│   ├── images/
+│   └── icons/
+├── lib/
 │   ├── main.dart
-│   └── app.dart
+│   ├── app.dart
+│   ├── core/
+│   │   ├── constants/
+│   │   │   └── app_constants.dart
+│   │   ├── theme/
+│   │   │   └── app_theme.dart
+│   │   └── utils/
+│   │       └── error_handler.dart
+│   ├── features/
+│   │   ├── home/
+│   │   ├── camera/
+│   │   ├── object_detection/
+│   │   ├── ocr/
+│   │   ├── scene_understanding/
+│   │   ├── voice_assistant/
+│   │   └── navigation/
+│   └── shared/
+│       ├── models/
+│       │   └── assistant_response.dart
+│       └── widgets/
+│           └── accessible_button.dart
 ├── test/
+│   └── widget_test.dart
+├── analysis_options.yaml
 ├── pubspec.yaml
 └── README.md
 ```
 
-## Getting Started
+## Four-Member Team Division
+
+| Member | Branch | Owned Paths | Responsibility |
+|---|---|---|---|
+| Member 1 | `feature/flutter-camera` | `lib/features/home/`, `lib/features/camera/`, `lib/core/`, `lib/app.dart`, `lib/main.dart` | Flutter UI & Camera |
+| Member 2 | `feature/object-detection` | `lib/features/object_detection/` | Object Detection & Obstacle Identification |
+| Member 3 | `feature/ocr-scene` | `lib/features/ocr/`, `lib/features/scene_understanding/` | OCR & Scene Understanding |
+| Member 4 | `feature/voice-assistant` | `lib/features/voice_assistant/`, `lib/features/navigation/` | Voice Assistant & Navigation |
+
+## Installation & Running on Android
 
 ### Prerequisites
 
-- Flutter SDK
-- Android Studio or VS Code
-- Android phone or emulator
+- Flutter SDK (Dart `>=3.5.0`)
+- Android Studio / Android SDK (minimum Android API level 26 / Android 8.0)
+- Physical Android device with USB debugging enabled (recommended for camera & speech testing)
 - Git
 
-### Installation
+### Setup
 
-1. Clone the repository:
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-2. Open the project:
+1. Clone the repository and enter the project directory:
 
 ```bash
-cd vision-assist
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd TRINETRA
 ```
 
-3. Install dependencies:
+2. Install Flutter dependencies:
 
 ```bash
 flutter pub get
 ```
 
-4. Check the Flutter environment:
+3. Verify your environment:
 
 ```bash
 flutter doctor
 ```
 
-5. Connect your Android phone with USB debugging enabled.
+4. Check connected devices:
 
-6. Run the application:
+```bash
+flutter devices
+```
+
+5. Run on a connected Android device:
 
 ```bash
 flutter run
@@ -101,24 +117,19 @@ flutter run
 
 ## Development Workflow
 
-Each team member should work on their assigned Git branch.
+Each team member works on their assigned Git branch:
 
 - `feature/flutter-camera`
 - `feature/object-detection`
 - `feature/ocr-scene`
 - `feature/voice-assistant`
 
-Commit and push your changes regularly. Create a Pull Request before merging into the main branch.
-
-## Project Goal
-
-To develop an intelligent, accessible and voice-assisted Android application that helps visually impaired individuals identify objects, read text and understand their surroundings.
+Commit and push changes regularly, and open a Pull Request before merging into `main`.
 
 ## Safety Notice
 
-This is an experimental prototype and is not a replacement for a white cane, guide dog or other certified mobility aid. All testing involving visually impaired users must be supervised.
+This is an experimental prototype and is not a replacement for a white cane, guide dog, or other certified mobility aid. All testing involving visually impaired users must be supervised.
 
 ---
 
 **VisionAssist | HST-12 | Healthcare & Assistive Technologies**
-:::
