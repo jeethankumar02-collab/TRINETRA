@@ -2,8 +2,7 @@ Here is a simple README.md for your GitHub repository. You can copy this directl
 :::writing{variant="document" id="62841"}
 # VisionAssist – Intelligent Assistive System
 
-**Project ID:** HST-12  
-**Domain:** Healthcare & Assistive Technologies
+
 
 ## About the Project
 
